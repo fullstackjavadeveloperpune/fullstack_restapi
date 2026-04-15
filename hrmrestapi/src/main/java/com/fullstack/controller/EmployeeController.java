@@ -43,6 +43,12 @@ public class EmployeeController {
 
         return new ResponseEntity<>(employeeList.stream().sorted(Comparator.comparing(Employee::getEmpName)).toList(), HttpStatus.OK);
     }
+    @GetMapping("/sortbysalary")
+    public ResponseEntity<List<Employee>> sortBySalary() {
+
+        return new ResponseEntity<>(employeeList.stream().sorted(Comparator.comparing(Employee::getEmpSalary).reversed()).toList(), HttpStatus.OK);
+    }
+
 
 }
 
