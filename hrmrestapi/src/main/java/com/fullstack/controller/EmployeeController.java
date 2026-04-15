@@ -53,13 +53,13 @@ public class EmployeeController {
 
         for(Employee emp:employeeList){
             if(emp.getEmpId()==empId && emp.getEmpSalary()>=95000.00){
-                msg= "Eligible for Loan";
+                msg= "Eligible for Loan ";
                 flag = true;
             }
         }
 
         if(!flag){
-            msg= "Not Eligible for Loan";
+            msg= "Not Eligible for Loan ";
         }
         return new ResponseEntity<>(msg,HttpStatus.OK);
 
