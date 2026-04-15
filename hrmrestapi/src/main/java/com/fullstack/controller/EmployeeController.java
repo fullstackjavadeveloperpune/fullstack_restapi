@@ -5,10 +5,7 @@ import com.fullstack.model.Employee;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Comparator;
 import java.util.List;
@@ -47,6 +44,25 @@ public class EmployeeController {
     public ResponseEntity<List<Employee>> sortBySalary() {
 
         return new ResponseEntity<>(employeeList.stream().sorted(Comparator.comparing(Employee::getEmpSalary).reversed()).toList(), HttpStatus.OK);
+    }
+
+    @GetMapping("/loaneligible/{empId}")
+    public ResponseEntity<String> loanEligiblity(@PathVariable long empId) {
+        String msg = "";
+        boolean flag=false;
+
+        for(Employee emp:employeeList){
+            if(emp.getEmpId()==empId && emp.getEmpSalary()>=95000.00){
+                msg= "Eligible for Loan";
+                flag = true;
+            }
+        }
+
+        if(!flag){
+            msg= "Not Eligible for Loan";
+        }
+        return new ResponseEntity<>(msg,HttpStatus.OK);
+
     }
 
 
