@@ -1,0 +1,41 @@
+package com.fullstack.controller;
+
+
+import com.fullstack.model.Employee;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+@RestController
+@RequestMapping("/employees")
+@Slf4j
+public class EmployeeController {
+
+    List<Employee> employeeList = Stream.of(new Employee(121L, "SWARA", 990000.99),
+            new Employee(111L, "NEHA", 950000.99),
+            new Employee(191L, "SHUBHAM", 690000.99),
+            new Employee(151L, "RIYA", 920000.99),
+            new Employee(11L, "RISHABH", 970000.99)).collect(Collectors.toList());
+
+    @GetMapping("/findall")
+    public ResponseEntity<List<Employee>> findAll() {
+
+        return new ResponseEntity<>(employeeList, HttpStatus.OK);
+    }
+
+    @GetMapping("/findbyname")
+    public ResponseEntity<List<Employee>> findByName(@RequestParam(defaultValue = "SWARA") String empName) {
+
+        return new ResponseEntity<>(employeeList.stream().filter(emp -> emp.getEmpName().equals(empName)).toList(), HttpStatus.OK);
+    }
+}
+
+
